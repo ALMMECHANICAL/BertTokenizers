@@ -1,4 +1,5 @@
 ﻿using BERTTokenizers;
+using System;
 using System.Collections.Generic;
 using Xunit;
 
@@ -68,6 +69,23 @@ namespace BERTTokenizersTests
             var sentence = _tokenizer.Untokenize(tokens);
             Assert.Single(sentence);
             Assert.Equal("shes", sentence[0]);
+        }
+
+        [Fact]
+        public void IdToToken_should_return_correct_token()
+        {
+            Assert.Equal("[CLS]", _tokenizer.IdToToken(101));
+            Assert.Equal("[SEP]", _tokenizer.IdToToken(102));
+            Assert.Equal("i", _tokenizer.IdToToken(1045));
+            Assert.Equal("love", _tokenizer.IdToToken(2293));
+            Assert.Equal("you", _tokenizer.IdToToken(2017));
+        }
+
+        [Fact]
+        public void IdToToken_should_throw_exception_for_invalid_id()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => _tokenizer.IdToToken(-1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => _tokenizer.IdToToken(999999));
         }
     }
 }
