@@ -7,12 +7,14 @@ namespace BERTTokenizers.Base
 {
     public abstract class CasedTokenizer : TokenizerBase
     {
+        private static readonly char[] _delimiters = ".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray();
+
         protected CasedTokenizer(string vocabularyFilePath) : base(vocabularyFilePath) { }
 
         protected override IEnumerable<string> TokenizeSentence(string text)
         {
             return text.Split(new string[] { " ", "   ", "\r\n" }, StringSplitOptions.None)
-                .SelectMany(o => o.SplitAndKeep(".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray()));
+                .SelectMany(o => o.SplitAndKeep(_delimiters));
         }
     }
 }

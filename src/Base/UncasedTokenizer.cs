@@ -7,6 +7,8 @@ namespace BERTTokenizers.Base
 {
     public abstract class UncasedTokenizer : TokenizerBase
     {
+        private static readonly char[] _delimiters = ".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray();
+
         protected UncasedTokenizer(string vocabularyFilePath) : base(vocabularyFilePath)
         {
         }
@@ -14,7 +16,7 @@ namespace BERTTokenizers.Base
         protected override IEnumerable<string> TokenizeSentence(string text)
         {
             return text.Split(new string[] { " ", "   ", "\r\n" }, StringSplitOptions.None)
-                .SelectMany(o => o.SplitAndKeep(".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray()))
+                .SelectMany(o => o.SplitAndKeep(_delimiters))
                 .Select(o => o.ToLower());
         }
     }
