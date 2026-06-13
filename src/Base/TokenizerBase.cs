@@ -92,7 +92,7 @@ namespace BERTTokenizers.Base
             var segmentIndex = 0;
             var segmentIndexes = new List<long>();
 
-            foreach (var (token, index) in tokens)
+            foreach (var (token, _) in tokens)
             {
                 segmentIndexes.Add(segmentIndex);
 
