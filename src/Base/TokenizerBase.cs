@@ -69,12 +69,12 @@ namespace BERTTokenizers.Base
 
         public List<(string Token, int VocabularyIndex, long SegmentIndex)> Tokenize(params string[] texts)
         {
-            IEnumerable<string> tokens = new string[] { Tokens.Classification };
+            var tokens = new List<string> { Tokens.Classification };
 
             foreach (var text in texts)
             {
-                tokens = tokens.Concat(TokenizeSentence(text));
-                tokens = tokens.Concat(new string[] { Tokens.Separation });
+                tokens.AddRange(TokenizeSentence(text));
+                tokens.Add(Tokens.Separation);
             }
 
             var tokenAndIndex = tokens
