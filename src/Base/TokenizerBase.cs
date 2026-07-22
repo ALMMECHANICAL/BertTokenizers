@@ -1,3 +1,4 @@
+using BERTTokenizers.Extensions;
 ﻿using BERTTokenizers.Helpers;
 using System;
 using System.Collections.Generic;
@@ -154,5 +155,11 @@ namespace BERTTokenizers.Base
         }
 
         protected abstract IEnumerable<string> TokenizeSentence(string text);
+
+        protected IEnumerable<string> SplitSentence(string text)
+        {
+            return text.Split(new string[] { " ", "   ", "\r\n" }, StringSplitOptions.None)
+                .SelectMany(o => o.SplitAndKeep(".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray()));
+        }
     }
 }
