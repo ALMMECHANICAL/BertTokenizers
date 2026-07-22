@@ -52,5 +52,16 @@ namespace BERTTokenizersTests
             Assert.Single(sentence);
             Assert.Equal("shes", sentence[0]);
         }
+
+        [Fact]
+        public void Tokenize_WithSpecialRegexCharacters_DoesNotThrow()
+        {
+            var sentence = "hello + world? * [cool] .";
+            // Before the fix, if some prefix of 'word' (like "+" or "*") had triggered Regex instantiation,
+            // or if we passed special regex characters, they could crash Regex construction or cause unexpected replacement.
+            // Under any case, using Regex.Escape(prefix) ensures we can tokenize without exceptions.
+            var exception = Record.Exception(() => _tokenizer.Tokenize(sentence));
+            Assert.Null(exception);
+        }
     }
 }
