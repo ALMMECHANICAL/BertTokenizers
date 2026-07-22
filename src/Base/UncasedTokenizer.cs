@@ -7,14 +7,17 @@ namespace BERTTokenizers.Base
 {
     public abstract class UncasedTokenizer : TokenizerBase
     {
+        private static readonly string[] _delimiters = new string[] { " ", "   ", "\r\n" };
+        private static readonly char[] _punctuation = ".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray();
+
         protected UncasedTokenizer(string vocabularyFilePath) : base(vocabularyFilePath)
         {
         }
 
         protected override IEnumerable<string> TokenizeSentence(string text)
         {
-            return text.Split(new string[] { " ", "   ", "\r\n" }, StringSplitOptions.None)
-                .SelectMany(o => o.SplitAndKeep(".,;:\\/?!#$%()=+-*\"'–_`<>&^@{}[]|~'".ToArray()))
+            return text.Split(_delimiters, StringSplitOptions.None)
+                .SelectMany(o => o.SplitAndKeep(_punctuation))
                 .Select(o => o.ToLower());
         }
     }
