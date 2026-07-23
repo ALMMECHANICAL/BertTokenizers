@@ -139,7 +139,7 @@ namespace BERTTokenizers.Base
                     return tokens;
                 }
 
-                var regex = new Regex(prefix);
+                var regex = new Regex(Regex.Escape(prefix));
                 remaining = regex.Replace(remaining, "##", 1);
 
                 tokens.Add((prefix, _vocabularyDict[prefix]));
